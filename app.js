@@ -192,8 +192,8 @@ function buildCardMarkup(card) {
           </div>
           <div class="card-meta-bottom">
             <div style="min-width:0;">
-              <div style="font-family:var(--font-display);font-weight:800;font-size:14px;">AEROSPIKE</div>
-              <div style="font-family:var(--font-mono);font-size:8.5px;color:#A1A1AA;">ALTITUDE COMPENSATING</div>
+              <div style="font-family:var(--font-display);font-weight:800;font-size:clamp(11px,3vw,14px);line-height:1.05;">AEROSPIKE</div>
+              <div style="font-family:var(--font-mono);font-size:8px;color:#A1A1AA;">ALTITUDE COMPENSATING</div>
             </div>
             <span class="card-open-chip">PLUME →</span>
           </div>
@@ -348,10 +348,11 @@ function initRadialWheel(onInspectCard) {
   function getGeometry() {
     const vw = window.innerWidth;
     const vh = stage.clientHeight;
-    const cardW = vw < 430 ? 148 : vw < 680 ? 166 : vw < 860 ? 184 : 216;
-    const cardH = vw < 430 ? 204 : vw < 680 ? 228 : vw < 860 ? 254 : 292;
-    const radius = vw < 430 ? 360 : vw < 680 ? 430 : vw < 860 ? 520 : 640;
-    const pivotY = vh + radius - (vw < 430 ? 196 : vw < 680 ? 216 : vw < 860 ? 250 : 288);
+    const cardW = vw < 430 ? 166 : vw < 680 ? 178 : vw < 860 ? 184 : 216;
+    const cardH = vw < 430 ? 230 : vw < 680 ? 244 : vw < 860 ? 254 : 292;
+    const radius = vw < 430 ? 340 : vw < 680 ? 420 : vw < 860 ? 520 : 640;
+    const targetBottom = vw < 680 ? 132 : 160;
+    const pivotY = vh - targetBottom - cardH / 2 + radius;
     return { cardW, cardH, radius, pivotY };
   }
 
@@ -553,25 +554,21 @@ function getProjectDiagramSvg(id) {
     case "chevron-nozzle":
       return `<div style="position:relative;width:100%;background:#08090D;">
         <img src="./assets/chevron-nozzle.jpg" alt="3D Chevron Nozzle CFD Flow" />
-        <span style="position:absolute;top:12px;left:16px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.08em;color:#94A3B8;background:rgba(8,9,13,0.72);padding:3px 8px;border-radius:999px;">CHEVRON SHEAR LAYER // MACH PLUME</span>
       </div>`;
 
     case "aam-missile":
       return `<div style="position:relative;width:100%;background:#F5F6F7;">
         <img src="./assets/aam-missile.jpg" alt="AAM Missile Aerodynamic Flow" />
-        <span style="position:absolute;top:12px;left:16px;font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:0.08em;color:#0F0F12;background:rgba(245,246,247,0.85);padding:3px 8px;border-radius:999px;">AAM MISSILE // EXTERNAL FLOW &amp; FIN AERODYNAMICS</span>
       </div>`;
 
     case "aerospike-engine":
       return `<div style="position:relative;width:100%;background:#090A0D;">
         <img src="./assets/aerospike-engine.jpg" alt="Aerospike Nozzle Exhaust Plume" />
-        <span style="position:absolute;top:12px;left:16px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.08em;color:#94A3B8;background:rgba(9,10,13,0.72);padding:3px 8px;border-radius:999px;">AEROSPIKE ENGINE // ALTITUDE-COMPENSATING PLUME</span>
       </div>`;
 
     case "morphing-wing":
       return `<div style="position:relative;width:100%;background:#F3EFE5;">
         <img src="./assets/morphing-wing.jpg" alt="Seamless Morphing Trailing Edge Wing" />
-        <span style="position:absolute;top:12px;left:16px;font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:0.08em;color:#0F0F12;background:rgba(243,239,229,0.85);padding:3px 8px;border-radius:999px;">SEAMLESS MORPHING TE // IMPROVED L/D</span>
       </div>`;
 
     default:
@@ -866,9 +863,9 @@ function initScrollNavAndActions(openModal) {
   const observer = new IntersectionObserver(
     ([entry]) => {
       if (!entry) return;
-      nav?.classList.toggle("visible", entry.intersectionRatio < 0.72);
+      nav?.classList.toggle("visible", entry.intersectionRatio < 0.22);
     },
-    { threshold: [0, 0.72, 1] }
+    { threshold: [0, 0.22, 1] }
   );
   if (hero) observer.observe(hero);
 

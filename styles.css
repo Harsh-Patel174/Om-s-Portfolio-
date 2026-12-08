@@ -25,12 +25,13 @@ html {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
   padding: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
   background: var(--bg);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
@@ -683,15 +684,16 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 62%;
-  transform: scale(1.14);
+  object-position: center bottom;
+  transform-origin: center bottom;
+  transform: scale(1.26);
   transition: transform 0.35s ease;
   z-index: 1;
 }
 
 .wheel-card:hover .theme-dark-mono .aerospike-card-bg,
 .wheel-card.is-active .theme-dark-mono .aerospike-card-bg {
-  transform: scale(1.19);
+  transform: scale(1.31);
 }
 
 .theme-dark-mono .aerospike-card-scrim {
@@ -853,12 +855,12 @@ body {
 .wheel-controls {
   position: absolute;
   left: 50%;
-  bottom: 18px;
+  bottom: 14px;
   transform: translateX(-50%);
-  z-index: 25;
+  z-index: 70;
   display: flex;
   align-items: center;
-  gap: 150px;
+  gap: 10px;
   pointer-events: none;
 }
 
@@ -866,7 +868,7 @@ body {
 .wheel-inspect-btn {
   pointer-events: auto;
   border: 1px solid rgba(15, 15, 18, 0.18);
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(8px);
   color: var(--ink);
   cursor: pointer;
@@ -889,11 +891,7 @@ body {
 }
 
 .wheel-inspect-btn {
-  position: absolute;
-  left: 50%;
-  bottom: 152px;
-  transform: translateX(-50%);
-  padding: 6px 12px;
+  padding: 7px 14px;
   border-radius: 999px;
   gap: 5px;
   font-family: var(--font-mono);
@@ -909,7 +907,7 @@ body {
 .wheel-inspect-btn:hover {
   background: var(--red);
   border-color: var(--red);
-  transform: translateX(-50%) translateY(-2px);
+  transform: translateY(-2px);
 }
 
 /* ================= DOSSIER SECTIONS ================= */
@@ -945,9 +943,10 @@ body {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(1.75rem, 3.8vw, 2.9rem);
-  line-height: 1.02;
+  font-size: clamp(1.3rem, 3.8vw, 2.9rem);
+  line-height: 1.04;
   letter-spacing: -0.02em;
+  overflow-wrap: break-word;
 }
 
 .accent-red {
@@ -1885,25 +1884,21 @@ body {
 @media (max-width: 680px) {
   .floating-nav {
     width: calc(100% - 16px);
-    max-width: calc(100% - 16px);
-    justify-content: space-between;
-    gap: 10px;
-    padding: 8px 12px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .floating-nav::-webkit-scrollbar {
-    display: none;
+    max-width: calc(100vw - 16px);
+    justify-content: center;
+    gap: 4px;
+    padding: 7px 10px;
+    overflow: hidden;
   }
 
   .nav-brand {
-    flex-shrink: 0;
+    display: none;
   }
 
   .nav-links {
-    gap: 10px;
-    flex-shrink: 0;
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
   }
 
   .nav-links a {
@@ -1911,11 +1906,21 @@ body {
   }
 
   .nav-links a:not(.nav-cta) {
-    font-size: 9.5px;
+    font-size: 9px;
+    letter-spacing: 0.03em;
+    padding: 4px;
+  }
+
+  .nav-links .nav-cta {
+    font-size: 9px;
+    padding: 5px 10px;
   }
 
   .hero-stage {
-    min-height: 590px;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    justify-content: flex-start;
   }
 
   .hero-topbar {
@@ -1933,18 +1938,28 @@ body {
   }
 
   .hero-headline-zone {
-    margin-top: 0;
-    padding: 0 14px;
+    margin-top: clamp(12px, 2.5vh, 24px);
+    padding: 0 10px;
   }
 
   .vermilion-pillar {
-    width: clamp(92px, 24vw, 140px);
-    height: clamp(185px, 28vh, 240px);
-    top: -42px;
+    width: clamp(96px, 26vw, 140px);
+    height: clamp(150px, 22vh, 190px);
+    top: -22px;
   }
 
   .headline-row {
-    padding: 20px 0 10px;
+    padding: 18px 0 8px;
+  }
+
+  .kinetic-title-wrap {
+    transform: scaleY(1.24);
+  }
+
+  .kinetic-solid,
+  .kinetic-echo {
+    font-size: clamp(2.1rem, 9.6vw, 3.6rem);
+    letter-spacing: -0.045em;
   }
 
   .subbar-mid-tag {
@@ -1952,7 +1967,17 @@ body {
   }
 
   .wheel-stage {
-    height: clamp(290px, 46vh, 380px);
+    flex: none;
+    height: 376px;
+    min-height: 376px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+
+  .theme-cream-poster .vertical-poster-word {
+    font-size: 16.5px;
+    left: 10px;
+    bottom: 12px;
   }
 
   .card-inner {
@@ -1960,26 +1985,29 @@ body {
   }
 
   .center-dial {
-    bottom: -98px;
+    bottom: -88px;
   }
 
   .dial-ring-wrap {
-    width: 214px;
-    height: 214px;
+    width: 204px;
+    height: 204px;
+  }
+
+  .dial-center-core {
+    top: 21%;
   }
 
   .wheel-controls {
-    gap: 96px;
-    bottom: 14px;
+    gap: 10px;
+    bottom: 10px;
   }
 
   .wheel-arrow-btn {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
   }
 
   .wheel-inspect-btn {
-    bottom: 118px;
     padding: 7px 14px;
   }
 
@@ -2032,15 +2060,15 @@ body {
 }
 
 @media (max-width: 480px) {
-  .nav-brand span:last-child {
-    display: none;
+  .section-title {
+    font-size: clamp(1.18rem, 4.6vw, 1.55rem);
   }
 
   .headline-subbar {
     flex-direction: column;
     gap: 4px;
     text-align: center;
-    margin-top: 12px;
+    margin-top: 10px;
   }
 
   .edge-triangle {
@@ -2049,10 +2077,6 @@ body {
 
   .telemetry-stats {
     grid-template-columns: 1fr;
-  }
-
-  .wheel-controls {
-    gap: 82px;
   }
 
   .contact-row {
