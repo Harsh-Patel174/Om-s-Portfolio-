@@ -3,7 +3,7 @@ export const PROFILE = {
   role: "AERONAUTICAL ENGINEER",
   email: "omjani0729g@gmail.com",
   phone: "+91 73838 20599",
-  linkedinUrl: "", // Optional: paste your LinkedIn URL here
+  linkedinUrl: "https://www.linkedin.com/in/om-jani7/",
   education: {
     degree: "B.Tech, Aeronautical Engineering",
     university: "Parul University",
@@ -227,5 +227,54 @@ export const WHEEL_CARDS = [
     label: "TECH ARSENAL",
     theme: "grid-spec",
     targetType: "skills",
+  },
+];
+
+// 5 Project & CFD Simulation Video Slots
+export const PROJECT_VIDEOS = [
+  {
+    id: "vid-01",
+    code: "VID-01",
+    title: "Project Video 01",
+    category: "CFD Simulation",
+    description: "Drop an MP4 in assets/videos/ or paste a video URL in data.js to showcase this simulation.",
+    videoUrl: "",
+    poster: "",
+  },
+  {
+    id: "vid-02",
+    code: "VID-02",
+    title: "Project Video 02",
+    category: "Flow Visualization",
+    description: "Drop an MP4 in assets/videos/ or paste a video URL in data.js to showcase this simulation.",
+    videoUrl: "",
+    poster: "",
+  },
+  {
+    id: "vid-03",
+    code: "VID-03",
+    title: "Project Video 03",
+    category: "Propulsion / Nozzle",
+    description: "Drop an MP4 in assets/videos/ or paste a video URL in data.js to showcase this simulation.",
+    videoUrl: "",
+    poster: "",
+  },
+  {
+    id: "vid-04",
+    code: "VID-04",
+    title: "Project Video 04",
+    category: "Aerodynamics",
+    description: "Drop an MP4 in assets/videos/ or paste a video URL in data.js to showcase this simulation.",
+    videoUrl: "",
+    poster: "",
+  },
+  {
+    id: "vid-05",
+    code: "VID-05",
+    title: "Project Video 05",
+    category: "CAD / Motion",
+    description: "Drop an MP4 in assets/videos/ or paste a video URL in data.js to showcase this simulation.",
+    videoUrl: "",
+    poster: "",
   },
 ];

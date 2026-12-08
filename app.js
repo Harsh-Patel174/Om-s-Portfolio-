@@ -1,6 +1,7 @@
 import {
   PROFILE,
   PROJECTS,
+  PROJECT_VIDEOS,
   EXPERIENCE,
   SKILLS,
   CERTIFICATIONS,
@@ -607,6 +608,48 @@ function renderFullDossier(onOpenProjectModal) {
     });
   }
 
+  // Project Videos (5 slots)
+  const videosGrid = document.getElementById("videosGrid");
+  if (videosGrid) {
+    videosGrid.innerHTML = PROJECT_VIDEOS.map((v) => {
+      let mediaHtml = "";
+      if (v.videoUrl) {
+        const isEmbed = /youtube\.com\/embed|player\.vimeo\.com/i.test(v.videoUrl);
+        if (isEmbed) {
+          mediaHtml = `<iframe src="${v.videoUrl}" title="${v.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        } else {
+          const posterAttr = v.poster ? ` poster="${v.poster}"` : "";
+          mediaHtml = `<video src="${v.videoUrl}"${posterAttr} controls playsinline preload="metadata"></video>`;
+        }
+      } else {
+        mediaHtml = `
+          <div class="video-placeholder">
+            <div class="video-play-reticle" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </div>
+            <span class="video-placeholder-label">${v.code} // VIDEO SLOT READY</span>
+          </div>
+        `;
+      }
+
+      return `
+        <article class="video-card">
+          <div class="project-card-head">
+            <span class="project-code">${v.code}</span>
+            <span class="project-cat">${v.category}</span>
+          </div>
+          <div class="video-stage">${mediaHtml}</div>
+          <div>
+            <h3 class="video-title">${v.title}</h3>
+            <p class="video-desc" style="margin-top:6px;">${v.description}</p>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
   // Experience
   const expContainer = document.getElementById("experienceContainer");
   if (expContainer) {
@@ -694,7 +737,10 @@ function initInspectorModal(wheelController) {
         <div class="modal-metrics-row">
           <div class="stat-box"><span class="stat-label">CGPA</span><span class="stat-value">${PROFILE.education.cgpa}</span></div>
           <div class="stat-box"><span class="stat-label">GRADUATION</span><span class="stat-value">${PROFILE.education.expectedGraduation}</span></div>
-          <div class="stat-box"><span class="stat-label">CONTACT</span><span class="stat-value" style="font-size:12.5px;">${PROFILE.email}</span></div>
+          <a href="${PROFILE.linkedinUrl}" target="_blank" rel="noopener noreferrer" class="stat-box" style="text-decoration:none;">
+            <span class="stat-label">LINKEDIN</span>
+            <span class="stat-value" style="font-size:12.5px;">om-jani7 ↗</span>
+          </a>
         </div>
       `;
     } else if (card.targetType === "experience") {
