@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jani Om Saudipbhai — Aeronautical Engineering Portfolio</title>
+  <meta name="description" content="Portfolio of Jani Om Saudipbhai — Aeronautical Engineering student specializing in Computational Fluid Dynamics (CFD), Rocket Propulsion, CAD, and UAV Systems." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- TOP PROGRESS / QUICK NAV BAR (APPEARS ON SCROLL) -->
+  <nav class="floating-nav" id="floatingNav" aria-label="Primary Navigation">
+    <a href="#hero" class="nav-brand">
+      <span class="nav-dot"></span>
+      <span>OM // AERO</span>
+    </a>
+    <div class="nav-links">
+      <a href="#about">Profile</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills &amp; Certs</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO STAGE (VIDEO-FAITHFUL RADIAL PORTFOLIO) -->
+  <header class="hero-stage" id="hero">
+    <!-- Swiss Engineering Crosshair Grid -->
+    <div class="crosshair-grid" aria-hidden="true" id="crosshairGrid"></div>
+
+    <!-- Top Header Row -->
+    <div class="hero-topbar">
+      <div class="welcome-lockup">
+        <span class="welcome-line">WELCOME</span>
+        <span class="welcome-line">TO MY</span>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="#about" class="dossier-jump-pill" title="Jump to Full Engineering Dossier">
+          <span>FULL DOSSIER</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 5v14M5 12l7 7 7-7"/>
+          </svg>
+        </a>
+        <button class="orbital-badge" id="navToggleBtn" aria-label="Pause or resume wheel auto-rotation" title="Pause / Resume Wheel Rotation">
+          <svg viewBox="0 0 64 64" class="orbital-svg" aria-hidden="true">
+            <path d="M32 6 L58 32 L32 58 L6 32 Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>
+            <circle cx="32" cy="32" r="14" fill="none" stroke="currentColor" stroke-width="3"/>
+            <line x1="32" y1="2" x2="32" y2="62" stroke="currentColor" stroke-width="2.6"/>
+            <line x1="2" y1="32" x2="62" y2="32" stroke="currentColor" stroke-width="2.6"/>
+            <circle cx="32" cy="32" r="4.5" fill="#EB4231"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Center Kinetic PORTFOLIO Headline + Vermilion Pillar -->
+    <div class="hero-headline-zone">
+      <div class="vermilion-pillar" aria-hidden="true"></div>
+
+      <div class="headline-row">
+        <span class="edge-triangle edge-left" aria-hidden="true">▶</span>
+
+        <div class="kinetic-title-wrap" id="kineticTitleWrap" aria-label="PORTFOLIO">
+          <span class="kinetic-echo echo-back" id="echoBack" aria-hidden="true">PORTFOLIO</span>
+          <span class="kinetic-echo echo-mid" id="echoMid" aria-hidden="true">PORTFOLIO</span>
+          <h1 class="kinetic-solid" id="solidTitle">PORTFOLIO</h1>
+        </div>
+
+        <span class="edge-triangle edge-right" aria-hidden="true">◀</span>
+      </div>
+
+      <div class="headline-subbar">
+        <span class="subbar-name">JANI OM SAUDIPBHAI</span>
+        <span class="subbar-mid-tag">B.TECH AERONAUTICAL // 2027</span>
+        <span class="subbar-role">AERONAUTICAL ENGINEER</span>
+      </div>
+    </div>
+
+    <!-- Interactive Radial Card Wheel Stage -->
+    <section class="wheel-stage" id="wheelStage" aria-label="Interactive Portfolio Showcase Wheel">
+      <!-- Rotating Cards Container -->
+      <div class="wheel-track" id="wheelTrack"></div>
+
+      <!-- Wheel Controls (Subtle & Accessible) -->
+      <div class="wheel-controls">
+        <button class="wheel-arrow-btn" id="prevCardBtn" aria-label="Previous project card" title="Previous Card (Left Arrow)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+        <button class="wheel-inspect-btn" id="inspectActiveBtn" title="Open detailed dossier for active card">
+          <span>INSPECT</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M7 17L17 7M7 7h10v10"/>
+          </svg>
+        </button>
+        <button class="wheel-arrow-btn" id="nextCardBtn" aria-label="Next project card" title="Next Card (Right Arrow)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Bottom Center Circular Dial -->
+      <div class="center-dial" id="centerDial">
+        <div class="active-card-readout">
+          <span class="active-label" id="activeCardLabel">ME</span>
+          <span class="active-pointer" aria-hidden="true">▲</span>
+        </div>
+
+        <div class="dial-ring-wrap">
+          <svg class="dial-svg" id="dialSvg" viewBox="0 0 320 320" aria-hidden="true">
+            <defs>
+              <path id="dialTextPath" d="M 160, 160 m -122, 0 a 122,122 0 1,1 244,0 a 122,122 0 1,1 -244,0" />
+            </defs>
+            <circle cx="160" cy="160" r="148" fill="#DCDDE0" stroke="rgba(17,17,17,0.12)" stroke-width="1" />
+            <circle cx="160" cy="160" r="98" fill="#E6E7E9" stroke="rgba(17,17,17,0.12)" stroke-width="1" />
+            <text class="dial-ring-text">
+              <textPath href="#dialTextPath" startOffset="0%">
+                AERODYNAMICS • CFD • VEHICLE DYNAMICS • CAD • AERODYNAMICS • CFD • VEHICLE DYNAMICS • CAD •
+              </textPath>
+            </text>
+          </svg>
+          <div class="dial-center-core">
+            <span class="dial-index" id="dialIndex">01 / 08</span>
+            <span class="dial-hint">DRAG OR CLICK</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <!-- MAIN SCROLLABLE ENGINEERING DOSSIER -->
+  <main class="dossier-main">
+    <!-- 01 / PROFILE & EDUCATION -->
+    <section class="dossier-section" id="about">
+      <div class="section-header">
+        <span class="section-index">01 // PROFILE &amp; TELEMETRY</span>
+        <h2 class="section-title">Aerodynamics and <span class="accent-red">CFD Engineer</span></h2>
+      </div>
+
+      <div class="profile-grid">
+        <div class="profile-photo-card">
+          <div class="photo-frame">
+            <img src="./assets/profile.jpg" alt="Portrait of Jani Om Saudipbhai" class="profile-photo" />
+            <div class="photo-overlay-meta">
+              <span>JANI OM SAUDIPBHAI</span>
+              <span>PARUL UNIVERSITY // 2027</span>
+            </div>
+          </div>
+          <div class="photo-caption-bar">
+            <span>CGPA: <strong>8.5 / 10</strong></span>
+            <span>STATUS: <strong>FINAL YEAR B.TECH</strong></span>
+          </div>
+        </div>
+
+        <div class="profile-content-card">
+          <div class="badge-row">
+            <span class="tech-pill pill-red">CFD &amp; AERODYNAMICS</span>
+            <span class="tech-pill">ROCKET PROPULSION</span>
+            <span class="tech-pill">DGCA REMOTE PILOT</span>
+            <span class="tech-pill">CAD &amp; UAV SYSTEMS</span>
+          </div>
+
+          <p class="summary-lead">
+            Final-year B.Tech student in Aeronautical Engineering (CGPA: 8.5/10) with hands-on experience in Computational Fluid Dynamics (CFD), CAD, UAV development, and propulsion-related engineering.
+          </p>
+          <p class="summary-body">
+            Completed industrial internships focused on rocket propulsion concepts, multidisciplinary product development, and engineering design. Proficient in ANSYS Fluent and SOLIDWORKS, and eager to contribute to launch vehicle and space technology programs through strong analytical and problem-solving skills.
+          </p>
+
+          <div class="telemetry-stats">
+            <div class="stat-box">
+              <span class="stat-label">DEGREE</span>
+              <span class="stat-value">B.Tech Aeronautical</span>
+              <span class="stat-sub">Parul University • Exp. 2027</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">ACADEMIC SCORE</span>
+              <span class="stat-value">8.5 / 10</span>
+              <span class="stat-sub">Cumulative GPA</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">UAV LICENSE</span>
+              <span class="stat-value">DGCA Certified</span>
+              <span class="stat-sub">Remote Pilot (Small Category)</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">CORE TOOLCHAIN</span>
+              <span class="stat-value">Fluent &amp; SolidWorks</span>
+              <span class="stat-sub">Design Modeler • CFD-Post • Python</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / PROJECTS -->
+    <section class="dossier-section" id="projects">
+      <div class="section-header">
+        <span class="section-index">02 // ENGINEERING PROJECTS</span>
+        <h2 class="section-title">CFD, PROPULSION &amp; <span class="accent-red">FLIGHT SYSTEMS</span></h2>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+
+    <!-- 03 / INDUSTRIAL EXPERIENCE -->
+    <section class="dossier-section" id="experience">
+      <div class="section-header">
+        <span class="section-index">03 // INDUSTRIAL EXPERIENCE</span>
+        <h2 class="section-title">PROPULSION &amp; <span class="accent-red">AEROSPACE R&amp;D</span></h2>
+      </div>
+
+      <div class="experience-card" id="experienceContainer"></div>
+    </section>
+
+    <!-- 04 / TECHNICAL SKILLS & CERTIFICATIONS -->
+    <section class="dossier-section" id="skills">
+      <div class="section-header">
+        <span class="section-index">04 // ARSENAL &amp; CREDENTIALS</span>
+        <h2 class="section-title">TECHNICAL SKILLS &amp; <span class="accent-red">CERTIFICATIONS</span></h2>
+      </div>
+
+      <div class="skills-certs-layout">
+        <div class="skills-matrix" id="skillsMatrix"></div>
+        <div class="certs-column" id="certsColumn"></div>
+      </div>
+    </section>
+
+    <!-- 05 / CONTACT & DISPATCH -->
+    <section class="dossier-section contact-section" id="contact">
+      <div class="contact-banner">
+        <div class="contact-left">
+          <span class="section-index">05 // FLIGHT DISPATCH</span>
+          <h2 class="contact-title">READY FOR LAUNCH VEHICLE &amp; <span class="accent-red">AEROSPACE TEAMS</span></h2>
+          <p class="contact-desc">
+            Open to graduate roles, propulsion &amp; aerodynamics R&amp;D, CFD simulation engineering, and UAV systems engineering opportunities.
+          </p>
+        </div>
+
+        <div class="contact-actions">
+          <div class="contact-row">
+            <a href="mailto:omjani0729g@gmail.com" class="contact-link-box">
+              <span class="contact-kicker">EMAIL</span>
+              <span class="contact-val">omjani0729g@gmail.com</span>
+            </a>
+            <button class="copy-btn" data-copy="omjani0729g@gmail.com" title="Copy email">COPY</button>
+          </div>
+
+          <div class="contact-row">
+            <a href="tel:+917383820599" class="contact-link-box">
+              <span class="contact-kicker">PHONE</span>
+              <span class="contact-val">+91 73838 20599</span>
+            </a>
+            <button class="copy-btn" data-copy="+91 73838 20599" title="Copy phone number">COPY</button>
+          </div>
+
+          <div class="contact-row">
+            <button class="contact-link-box contact-btn-box" id="openResumeSummaryBtn">
+              <span class="contact-kicker">CREDENTIALS</span>
+              <span class="contact-val">LinkedIn &amp; Verified Certificates →</span>
+            </button>
+            <button class="copy-btn print-btn" id="printDossierBtn" title="Print / Save Resume as PDF">PRINT PDF</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026–2027 JANI OM SAUDIPBHAI</span>
+    <span>AERONAUTICAL ENGINEERING PORTFOLIO // BUILT WITH PRECISION</span>
+  </footer>
+
+  <!-- INTERACTIVE CARD INSPECTOR MODAL -->
+  <div class="dossier-modal" id="dossierModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-panel">
+      <div class="modal-topbar">
+        <span class="modal-tag" id="modalTag">01 // DOSSIER</span>
+        <div class="modal-nav-group">
+          <button class="modal-step-btn" id="modalPrevBtn" aria-label="Previous card">← PREV</button>
+          <button class="modal-step-btn" id="modalNextBtn" aria-label="Next card">NEXT →</button>
+          <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">✕</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- AERODYNAMIC CUSTOM CURSOR & SLIPSTREAM TRAIL -->
+  <canvas class="cursor-trail-canvas" id="cursorTrailCanvas" aria-hidden="true"></canvas>
+  <div class="custom-cursor is-hidden" id="customCursor" aria-hidden="true">
+    <div class="cursor-ring">
+      <span class="cursor-tick tick-n"></span>
+      <span class="cursor-tick tick-e"></span>
+      <span class="cursor-tick tick-s"></span>
+      <span class="cursor-tick tick-w"></span>
+    </div>
+    <div class="cursor-dot"></div>
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
