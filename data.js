@@ -11,7 +11,7 @@ export const PROFILE = {
     cgpa: "8.5 / 10",
   },
   summary:
-    "Final-year B.Tech student in Aeronautical Engineering (CGPA: 8.5/10) with hands-on experience in Computational Fluid Dynamics (CFD), CAD, UAV development, and propulsion-related engineering. Completed industrial internships focused on rocket propulsion concepts, multidisciplinary product development, and engineering design. Proficient in ANSYS Fluent and SOLIDWORKS, and eager to contribute to launch vehicle and space technology programs through strong analytical and problem-solving skills.",
+    "Final-year B.Tech Aerospace Engineering student at Parul University with a strong interest in aerodynamics, Computational Fluid Dynamics (CFD), and motorsport aerodynamics. Aspiring Aerodynamics Engineer with hands-on experience in aerodynamic design, 3D modelling, and numerical simulation using ANSYS Fluent, SolidWorks, and ANSYS SpaceClaim. Experienced in academic projects involving bio-inspired morphing wing aerodynamics and chevron nozzle design, with exposure to aerodynamic performance evaluation, flow analysis, geometry development, and design optimization. Motivated to strengthen expertise in CFD, external aerodynamics, flow control, and aerodynamic optimization.",
 };
 
 export const PROJECTS = [

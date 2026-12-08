@@ -108,19 +108,13 @@ function buildCardMarkup(card) {
     case "vermilion-emblem":
       return `
         <div class="card-inner theme-vermilion-emblem">
+          <img src="./assets/industrial-experience.jpg" alt="Industrial Experience and Internships" class="exp-card-bg" loading="eager" />
           <div class="card-meta-top">
             <span>EXP // 2026</span>
             <span>INTERNSHIP</span>
           </div>
-          <svg viewBox="0 0 180 180" style="width:76%;margin:auto;display:block;" aria-hidden="true">
-            <!-- Bold Black Rocket Nozzle + Shock Diamond Emblem -->
-            <circle cx="90" cy="90" r="68" fill="none" stroke="#0E0E11" stroke-width="5"/>
-            <path d="M90 26 L116 68 L104 68 L124 116 L90 96 L56 116 L76 68 L64 68 Z" fill="#0E0E11"/>
-            <path d="M90 106 L104 130 L90 154 L76 130 Z" fill="#0E0E11"/>
-            <circle cx="90" cy="72" r="9" fill="#EB4231"/>
-          </svg>
           <div class="card-meta-bottom">
-            <span style="font-family:var(--font-mono);font-size:9.5px;font-weight:700;">PRIME TOOLINGS</span>
+            <span style="font-family:var(--font-mono);font-size:9px;font-weight:700;">PRIME TOOLINGS</span>
             <span class="card-open-chip">INSPECT →</span>
           </div>
         </div>
