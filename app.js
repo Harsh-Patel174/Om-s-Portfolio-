@@ -708,6 +708,59 @@ function renderFullDossier(onOpenProjectModal) {
 }
 
 /* ================= 6. INTERACTIVE INSPECTOR MODAL ================= */
+const MODAL_GALLERIES = {
+  "aam-missile": [
+    { src: "./assets/aam-missile.jpg", alt: "AAM Missile Airframe Concept", label: "01 / AIRFRAME CONCEPT", unit: "CAD / AERO", bg: "#F5F6F7" },
+    { src: "./assets/aam-velocity.png", alt: "AAM Missile Velocity Contour", label: "02 / VELOCITY CONTOUR", unit: "[m s^-1]", bg: "#DCE6F2" },
+    { src: "./assets/aam-pressure.png", alt: "AAM Missile Pressure Contour", label: "03 / PRESSURE CONTOUR", unit: "[Pa]", bg: "#DCE6F2" },
+    { src: "./assets/aam-density.png", alt: "AAM Missile Density Contour", label: "04 / DENSITY CONTOUR", unit: "[kg m^-3]", bg: "#DCE6F2" },
+  ],
+  "aerospike-engine": [
+    { src: "./assets/aerospike-engine.jpg", alt: "Aerospike Nozzle Exhaust Plume", label: "01 / NOZZLE CONCEPT", unit: "PROPULSION", bg: "#090A0D" },
+    { src: "./assets/aerospike-pressure.png", alt: "Aerospike Pressure Contour", label: "02 / PRESSURE CONTOUR", unit: "[Pa]", bg: "#9E1605" },
+    { src: "./assets/aerospike-velocity.jpg", alt: "Aerospike Velocity Contour", label: "03 / VELOCITY CONTOUR", unit: "[m s^-1]", bg: "#2B0C45" },
+    { src: "./assets/aerospike-tke.jpg", alt: "Aerospike Turbulence Kinetic Energy Contour", label: "04 / TURBULENCE KE", unit: "[m^2 s^-2]", bg: "#2B0C45" },
+  ],
+  "chevron-nozzle": [
+    { src: "./assets/chevron-nozzle.jpg", alt: "3D Chevron Nozzle CFD Flow", label: "01 / NOZZLE CONCEPT", unit: "JET MIXING", bg: "#08090D" },
+    { src: "./assets/chevron-acoustic.jpg", alt: "Chevron Nozzle Acoustic Power Level Contour", label: "02 / ACOUSTIC POWER", unit: "[dB]", bg: "#2D2E30" },
+    { src: "./assets/chevron-pressure.jpg", alt: "Chevron Nozzle Pressure Contour", label: "03 / PRESSURE CONTOUR", unit: "[Pa]", bg: "#64E338" },
+    { src: "./assets/chevron-tke.jpg", alt: "Chevron Nozzle Turbulence Kinetic Energy Contour", label: "04 / TURBULENCE KE", unit: "[m^2 s^-2]", bg: "#2B0C45" },
+    { src: "./assets/chevron-velocity.jpg", alt: "Chevron Nozzle Velocity Contour", label: "05 / VELOCITY CONTOUR", unit: "[m s^-1]", bg: "#D4480B" },
+  ],
+  "morphing-wing": [
+    { src: "./assets/morphing-wing.jpg", alt: "Seamless Morphing Trailing Edge Wing Concept", label: "01 / WING CONCEPT", unit: "BIO-INSPIRED", bg: "#F3EFE5" },
+    { src: "./assets/morphing-ld-chart.png", alt: "L/D Ratio vs Deflection Angle Comparison Chart", label: "02 / L/D VS DEFLECTION", unit: "0°–50°", bg: "#FFFFFF" },
+    { src: "./assets/morphing-wss.jpg", alt: "Morphing Wing 3D Wall Shear Stress Contour", label: "03 / WALL SHEAR STRESS", unit: "[Pa]", bg: "#3B3B3D" },
+    { src: "./assets/morphing-tke.jpg", alt: "Morphing Wing Turbulent Kinetic Energy Contour", label: "04 / TURBULENT KE", unit: "[m^2/s^2]", bg: "#0416F2" },
+    { src: "./assets/morphing-velocity.jpg", alt: "Morphing Wing Velocity Magnitude Contour", label: "05 / VELOCITY MAGNITUDE", unit: "[m/s]", bg: "#B35811" },
+    { src: "./assets/morphing-pressure.jpg", alt: "Morphing Wing Static Pressure Contour", label: "06 / STATIC PRESSURE", unit: "[Pa]", bg: "#5FD723" },
+  ],
+};
+
+function renderModalGallery(items) {
+  return `
+    <div class="modal-gallery-wrap">
+      <div class="modal-gallery-header">
+        <span>ANSYS FLUENT CFD CONTOURS &amp; CONCEPT</span>
+        <span style="color:var(--red);">SCROLL HORIZONTALLY →</span>
+      </div>
+      <div class="modal-gallery-scroll">
+        ${items
+          .map(
+            (item) => `
+          <div class="modal-gallery-item">
+            <img src="${item.src}" alt="${item.alt}" style="background:${item.bg};" />
+            <div class="modal-gallery-caption"><span>${item.label}</span><span>${item.unit}</span></div>
+          </div>
+        `
+          )
+          .join("")}
+      </div>
+    </div>
+  `;
+}
+
 function initInspectorModal(wheelController) {
   const modal = document.getElementById("dossierModal");
   const backdrop = document.getElementById("modalBackdrop");
@@ -773,8 +826,11 @@ function initInspectorModal(wheelController) {
             <path id="morphAirfoilPath" d="M40 40 C120 14 215 20 354.4 51.5 C265 52 150 54 40 40 Z" fill="rgba(235,66,49,0.28)" stroke="#EB4231" stroke-width="2.4"/>
           </svg>
         </div>
+        ${renderModalGallery(MODAL_GALLERIES["morphing-wing"])}
       `
-          : `<div class="project-diagram is-image">${getProjectDiagramSvg(p.id)}</div>`;
+          : MODAL_GALLERIES[p.id]
+            ? renderModalGallery(MODAL_GALLERIES[p.id])
+            : `<div class="project-diagram is-image">${getProjectDiagramSvg(p.id)}</div>`;
 
       modalBody.innerHTML = `
         <h2 class="modal-hero-title" id="modalTitle">${p.title}</h2>
