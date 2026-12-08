@@ -390,6 +390,12 @@ body {
   text-transform: uppercase;
 }
 
+.subbar-name {
+  font-size: clamp(12px, 1.35vw, 16px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
 .subbar-mid-tag {
   padding: 3px 10px;
   background: rgba(230, 231, 233, 0.85);
@@ -626,6 +632,24 @@ body {
   color: var(--ink);
 }
 
+.theme-cream-poster .morph-card-img {
+  position: absolute;
+  right: -4px;
+  top: 52%;
+  transform: translateY(-50%);
+  width: 84%;
+  height: auto;
+  mix-blend-mode: multiply;
+  z-index: 1;
+  transition: transform 0.35s ease;
+  pointer-events: none;
+}
+
+.wheel-card:hover .theme-cream-poster .morph-card-img,
+.wheel-card.is-active .theme-cream-poster .morph-card-img {
+  transform: translateY(-50%) scale(1.05);
+}
+
 .theme-cream-poster .vertical-poster-word {
   position: absolute;
   left: 14px;
@@ -638,7 +662,7 @@ body {
   line-height: 0.88;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  z-index: 2;
+  z-index: 3;
 }
 
 .theme-cream-poster .card-open-chip {
@@ -1095,6 +1119,25 @@ body {
   background: #101115;
   overflow: hidden;
   border: 1px solid rgba(15, 15, 18, 0.12);
+}
+
+.project-diagram.is-image {
+  height: auto;
+  flex-shrink: 0;
+}
+
+.project-diagram.is-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.modal-body .project-diagram.is-image img {
+  width: auto;
+  max-width: 100%;
+  max-height: 460px;
+  height: auto;
+  margin: 0 auto;
 }
 
 .project-bullets {

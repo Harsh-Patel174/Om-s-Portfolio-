@@ -171,14 +171,7 @@ function buildCardMarkup(card) {
             <span>BIO-INSPIRED</span>
             <span style="color:var(--red);">L/D OPT</span>
           </div>
-          <svg viewBox="0 0 180 200" style="width:86%;margin:auto 0 auto auto;display:block;" aria-hidden="true">
-            <!-- Seamless Morphing Airfoil Streamlines -->
-            <path d="M18 68 Q88 32 162 84" fill="none" stroke="rgba(15,15,18,0.22)" stroke-width="1.4"/>
-            <path d="M18 88 Q92 48 164 102" fill="none" stroke="rgba(15,15,18,0.45)" stroke-width="1.8"/>
-            <path d="M16 112 C56 76 116 86 164 128 C122 122 68 124 16 112 Z" fill="#0F0F12"/>
-            <path d="M116 98 Q144 108 164 136" fill="none" stroke="#EB4231" stroke-width="3.2" stroke-linecap="round"/>
-            <path d="M18 142 Q96 138 162 158" fill="none" stroke="rgba(15,15,18,0.28)" stroke-width="1.4" stroke-dasharray="5 4"/>
-          </svg>
+          <img src="./assets/morphing-wing.jpg" alt="Seamless Morphing Trailing Edge Wing" class="morph-card-img" loading="eager" />
           <span class="vertical-poster-word">MORPHING</span>
           <div class="card-meta-bottom" style="justify-content:flex-end;">
             <span class="card-open-chip">AIRFOIL →</span>
@@ -566,17 +559,15 @@ function initRadialWheel(onInspectCard) {
 function getProjectDiagramSvg(id) {
   switch (id) {
     case "chevron-nozzle":
-      return `<div style="position:relative;width:100%;height:100%;background:#08090D;overflow:hidden;">
-        <img src="./assets/chevron-nozzle.jpg" alt="3D Chevron Nozzle CFD Flow" style="width:100%;height:100%;object-fit:cover;object-position:center 48%;transform:scale(1.1);display:block;" />
-        <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,13,0.45) 0%,rgba(8,9,13,0) 45%,rgba(8,9,13,0.55) 100%);"></div>
-        <span style="position:absolute;top:12px;left:16px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.08em;color:#94A3B8;">CHEVRON SHEAR LAYER // MACH PLUME</span>
+      return `<div style="position:relative;width:100%;background:#08090D;">
+        <img src="./assets/chevron-nozzle.jpg" alt="3D Chevron Nozzle CFD Flow" />
+        <span style="position:absolute;top:12px;left:16px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.08em;color:#94A3B8;background:rgba(8,9,13,0.72);padding:3px 8px;border-radius:999px;">CHEVRON SHEAR LAYER // MACH PLUME</span>
       </div>`;
 
     case "aam-missile":
-      return `<div style="position:relative;width:100%;height:100%;background:#F5F6F7;overflow:hidden;">
-        <img src="./assets/aam-missile.jpg" alt="AAM Missile Aerodynamic Flow" style="width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block;" />
-        <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(245,246,247,0.72) 0%,rgba(245,246,247,0) 32%);"></div>
-        <span style="position:absolute;top:12px;left:16px;font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:0.08em;color:#0F0F12;">AAM MISSILE // EXTERNAL FLOW &amp; FIN AERODYNAMICS</span>
+      return `<div style="position:relative;width:100%;background:#F5F6F7;">
+        <img src="./assets/aam-missile.jpg" alt="AAM Missile Aerodynamic Flow" />
+        <span style="position:absolute;top:12px;left:16px;font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:0.08em;color:#0F0F12;background:rgba(245,246,247,0.85);padding:3px 8px;border-radius:999px;">AAM MISSILE // EXTERNAL FLOW &amp; FIN AERODYNAMICS</span>
       </div>`;
 
     case "aerospike-engine":
@@ -596,14 +587,10 @@ function getProjectDiagramSvg(id) {
       </svg>`;
 
     case "morphing-wing":
-      return `<svg viewBox="0 0 420 132" style="width:100%;height:100%;display:block;" aria-hidden="true">
-        <!-- Dashed conventional hinged flap comparison -->
-        <path d="M60 72 C130 42 220 48 270 60 L340 88" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-dasharray="4 4"/>
-        <!-- Seamless morphing trailing edge -->
-        <path d="M60 72 C130 42 230 48 346 94 C265 86 155 86 60 72 Z" fill="rgba(235,66,49,0.28)" stroke="#EB4231" stroke-width="2.2"/>
-        <text x="20" y="20" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9">SEAMLESS MORPHING TE vs HINGED FLAP</text>
-        <text x="240" y="114" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="9">IMPROVED L/D RATIO</text>
-      </svg>`;
+      return `<div style="position:relative;width:100%;background:#F3EFE5;">
+        <img src="./assets/morphing-wing.jpg" alt="Seamless Morphing Trailing Edge Wing" />
+        <span style="position:absolute;top:12px;left:16px;font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:0.08em;color:#0F0F12;background:rgba(243,239,229,0.85);padding:3px 8px;border-radius:999px;">SEAMLESS MORPHING TE // IMPROVED L/D</span>
+      </div>`;
 
     default:
       return "";
@@ -624,7 +611,7 @@ function renderFullDossier(onOpenProjectModal) {
           </div>
           <h3 class="project-title" style="margin-top:8px;">${p.title}</h3>
         </div>
-        <div class="project-diagram">${getProjectDiagramSvg(p.id)}</div>
+        <div class="project-diagram${p.id === "chevron-nozzle" || p.id === "aam-missile" || p.id === "morphing-wing" ? " is-image" : ""}">${getProjectDiagramSvg(p.id)}</div>
         <ul class="project-bullets">
           ${p.bullets.map((b) => `<li>${b}</li>`).join("")}
         </ul>
@@ -768,7 +755,7 @@ function initInspectorModal(wheelController) {
           </svg>
         </div>
       `
-          : `<div class="project-diagram" style="height:160px;">${getProjectDiagramSvg(p.id)}</div>`;
+          : `<div class="project-diagram${p.id === "chevron-nozzle" || p.id === "aam-missile" ? " is-image" : ""}"${p.id === "chevron-nozzle" || p.id === "aam-missile" ? "" : ' style="height:160px;"'}>${getProjectDiagramSvg(p.id)}</div>`;
 
       modalBody.innerHTML = `
         <h2 class="modal-hero-title" id="modalTitle">${p.title}</h2>
