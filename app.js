@@ -218,13 +218,10 @@ function buildCardMarkup(card) {
     case "grid-spec":
       return `
         <div class="card-inner theme-grid-spec">
+          <img src="./assets/technical-skills.jpg" alt="Technical Skills" class="skills-card-bg" loading="eager" />
           <div class="card-meta-top">
             <span style="color:var(--red);">ARSENAL</span>
             <span>CAD / CFD</span>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:6px;margin:auto 0;">
-            <div style="font-family:var(--font-display);font-weight:800;font-size:15.5px;line-height:1.15;">SOLIDWORKS<br/>ANSYS FLUENT<br/>CFD-POST</div>
-            <div style="font-family:var(--font-mono);font-size:9.5px;color:var(--ink-muted);">RDE • AEROSPIKE • CD NOZZLE</div>
           </div>
           <div class="card-meta-bottom">
             <span style="font-family:var(--font-mono);font-size:9px;">PYTHON • CFD-POST</span>
