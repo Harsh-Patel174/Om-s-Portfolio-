@@ -127,15 +127,16 @@ function buildCardMarkup(card) {
     case "dark-cfd":
       return `
         <div class="card-inner theme-dark-cfd">
-          <canvas class="cfd-vortex-canvas" width="240" height="320" aria-hidden="true"></canvas>
+          <img src="./assets/chevron-nozzle.jpg" alt="3D Chevron Nozzle CFD Flow" class="cfd-card-bg" loading="eager" />
+          <div class="cfd-card-scrim"></div>
           <div class="card-meta-top">
-            <span style="color:#38BDF8;">CFD // 01</span>
+            <span style="color:#38BDF8;">CFD // 03</span>
             <span>FLUENT</span>
           </div>
           <div class="card-meta-bottom">
-            <div>
-              <div style="font-family:var(--font-display);font-weight:800;font-size:15px;">3D CHEVRON</div>
-              <div style="font-family:var(--font-mono);font-size:9px;color:#94A3B8;">JET MIXING &amp; TURBULENCE</div>
+            <div style="min-width:0;">
+              <div style="font-family:var(--font-display);font-weight:800;font-size:14.5px;line-height:1.05;">3D CHEVRON</div>
+              <div style="font-family:var(--font-mono);font-size:8.5px;color:#94A3B8;margin-top:2px;">JET MIXING</div>
             </div>
             <span class="card-open-chip">SOLVER →</span>
           </div>
@@ -149,18 +150,12 @@ function buildCardMarkup(card) {
             <span>+ AAM</span>
             <span>CFD // CAD</span>
           </div>
-          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:auto 0;">
+          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:6px;z-index:2;">
             <span class="blueprint-hero-num">AAM</span>
-            <span style="font-family:var(--font-mono);font-size:9px;color:var(--ink-muted);">AIR-TO-AIR MISSILE // DRAG &amp; FIN FLOW</span>
-            <svg viewBox="0 0 180 86" style="width:100%;margin-top:6px;" aria-hidden="true">
-              <!-- AAM Missile Airframe + Cruciform Fins CAD Wireframe -->
-              <path d="M16 43 L44 33 L146 33 L156 43 L146 53 L44 53 Z" fill="none" stroke="#0F0F12" stroke-width="2"/>
-              <path d="M72 33 L88 18 L104 33" fill="none" stroke="#EB4231" stroke-width="2"/>
-              <path d="M72 53 L88 68 L104 53" fill="none" stroke="#EB4231" stroke-width="2"/>
-              <path d="M132 33 L146 16 L154 33" fill="none" stroke="#0F0F12" stroke-width="1.8"/>
-              <path d="M132 53 L146 70 L154 53" fill="none" stroke="#0F0F12" stroke-width="1.8"/>
-              <line x1="6" y1="43" x2="174" y2="43" stroke="rgba(15,15,18,0.28)" stroke-width="1" stroke-dasharray="4 3"/>
-            </svg>
+            <span style="font-family:var(--font-mono);font-size:8.5px;color:var(--ink-muted);">AIR-TO-AIR MISSILE // DRAG &amp; FIN FLOW</span>
+          </div>
+          <div style="position:relative;flex:1;min-height:0;width:100%;overflow:hidden;margin:4px 0;">
+            <img src="./assets/aam-missile.jpg" alt="AAM Missile Aerodynamic Flow" class="aam-card-img" style="width:116%;max-width:none;margin-left:-8%;margin-top:-22%;display:block;" loading="eager" />
           </div>
           <div class="card-meta-bottom">
             <span style="font-family:var(--font-mono);font-size:9px;">EXTERNAL FLOW</span>
@@ -571,33 +566,18 @@ function initRadialWheel(onInspectCard) {
 function getProjectDiagramSvg(id) {
   switch (id) {
     case "chevron-nozzle":
-      return `<svg viewBox="0 0 420 132" style="width:100%;height:100%;display:block;" aria-hidden="true">
-        <defs>
-          <linearGradient id="plumeGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#EB4231" stop-opacity="0.95"/>
-            <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.7"/>
-            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <path d="M24 34 L128 42 L152 28 L128 66 L152 104 L128 90 L24 98 Z" fill="rgba(255,255,255,0.08)" stroke="#E4E4E7" stroke-width="1.6"/>
-        <path d="M136 44 L390 18 L390 114 L136 88 Z" fill="url(#plumeGrad)"/>
-        <polygon points="150,66 184,52 218,66 184,80" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
-        <polygon points="218,66 250,55 282,66 250,77" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.55"/>
-        <polygon points="282,66 312,58 342,66 312,74" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.35"/>
-        <text x="20" y="20" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9">CHEVRON SHEAR LAYER // MACH PLUME</text>
-      </svg>`;
+      return `<div style="position:relative;width:100%;height:100%;background:#08090D;overflow:hidden;">
+        <img src="./assets/chevron-nozzle.jpg" alt="3D Chevron Nozzle CFD Flow" style="width:100%;height:100%;object-fit:cover;object-position:center 48%;transform:scale(1.1);display:block;" />
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,13,0.45) 0%,rgba(8,9,13,0) 45%,rgba(8,9,13,0.55) 100%);"></div>
+        <span style="position:absolute;top:12px;left:16px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.08em;color:#94A3B8;">CHEVRON SHEAR LAYER // MACH PLUME</span>
+      </div>`;
 
     case "aam-missile":
-      return `<svg viewBox="0 0 420 132" style="width:100%;height:100%;display:block;" aria-hidden="true">
-        <path d="M32 66 Q110 24 385 38" fill="none" stroke="#38BDF8" stroke-width="1.2" opacity="0.55"/>
-        <path d="M32 66 Q110 108 385 94" fill="none" stroke="#38BDF8" stroke-width="1.2" opacity="0.55"/>
-        <path d="M58 66 L104 52 L310 52 L322 66 L310 80 L104 80 Z" fill="#F4F4F5" stroke="#fff" stroke-width="1.4"/>
-        <path d="M168 52 L192 28 L216 52" fill="rgba(235,66,49,0.35)" stroke="#EB4231" stroke-width="1.8"/>
-        <path d="M168 80 L192 104 L216 80" fill="rgba(235,66,49,0.35)" stroke="#EB4231" stroke-width="1.8"/>
-        <path d="M280 52 L306 26 L316 52" fill="none" stroke="#fff" stroke-width="1.5"/>
-        <path d="M280 80 L306 106 L316 80" fill="none" stroke="#fff" stroke-width="1.5"/>
-        <text x="20" y="20" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9">AAM MISSILE // EXTERNAL FLOW &amp; FIN AERODYNAMICS</text>
-      </svg>`;
+      return `<div style="position:relative;width:100%;height:100%;background:#F5F6F7;overflow:hidden;">
+        <img src="./assets/aam-missile.jpg" alt="AAM Missile Aerodynamic Flow" style="width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block;" />
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(245,246,247,0.72) 0%,rgba(245,246,247,0) 32%);"></div>
+        <span style="position:absolute;top:12px;left:16px;font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:0.08em;color:#0F0F12;">AAM MISSILE // EXTERNAL FLOW &amp; FIN AERODYNAMICS</span>
+      </div>`;
 
     case "aerospike-engine":
       return `<svg viewBox="0 0 420 132" style="width:100%;height:100%;display:block;" aria-hidden="true">
