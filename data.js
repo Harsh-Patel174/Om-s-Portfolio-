@@ -239,7 +239,7 @@ export const PROJECT_VIDEOS = [
     category: "SOLIDWORKS / 3D CAD",
     description:
       "Designed a full-scale 3D parametric model of a four-rotor tailsitter VTOL UAV featuring a streamlined, low-drag fuselage and a symmetric X-wing (cruciform) airframe. The assembly integrates four wingtip-mounted propulsion nacelles with 3-blade propellers, engineered for vertical takeoff and efficient horizontal cruise transition.",
-    videoUrl: "./assets/videos/missile-rotating.mp4",
+    videoUrl: "./assets/videos/rocket-drone.mp4",
     poster: "",
   },
   {
@@ -247,7 +247,8 @@ export const PROJECT_VIDEOS = [
     code: "VID-02",
     title: "C2 Detonator — 3D Rotating CAD",
     category: "PROPULSION / CAD",
-    description: "360° rotating 3D CAD assembly visualization of the C2 Detonator propulsion sub-assembly.",
+    description:
+      "Designed a parametric 3D model of a compact, one-way strike warhead UAV engineered for rapid boost-phase launch and direct terminal impact. The cylindrical airframe integrates a nose-mounted payload/seeker section, recessed folding main wings for compact launch packaging, cruciform tail stabilizers, and an aft booster housing—built as a clean, watertight assembly ready for aerodynamic CFD evaluation.",
     videoUrl: "./assets/videos/c2-detonator-rotating.mp4",
     poster: "",
   },
