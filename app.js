@@ -619,7 +619,7 @@ function renderFullDossier(onOpenProjectModal) {
           mediaHtml = `<iframe src="${v.videoUrl}" title="${v.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
         } else {
           const posterAttr = v.poster ? ` poster="${v.poster}"` : "";
-          mediaHtml = `<video src="${v.videoUrl}"${posterAttr} controls playsinline preload="metadata"></video>`;
+          mediaHtml = `<video src="${v.videoUrl}"${posterAttr} autoplay muted loop playsinline preload="auto" controls></video>`;
         }
       } else {
         mediaHtml = `
@@ -648,6 +648,12 @@ function renderFullDossier(onOpenProjectModal) {
         </article>
       `;
     }).join("");
+
+    videosGrid.querySelectorAll("video").forEach((vid) => {
+      vid.muted = true;
+      vid.loop = true;
+      vid.play().catch(() => {});
+    });
   }
 
   // Experience

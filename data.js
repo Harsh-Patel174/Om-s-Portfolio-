@@ -235,19 +235,20 @@ export const PROJECT_VIDEOS = [
   {
     id: "vid-01",
     code: "VID-01",
-    title: "Project Video 01",
-    category: "CFD Simulation",
-    description: "Drop an MP4 in assets/videos/ or paste a video URL in data.js to showcase this simulation.",
-    videoUrl: "",
+    title: "Cruciform Tailsitter VTOL UAV",
+    category: "SOLIDWORKS / 3D CAD",
+    description:
+      "Designed a full-scale 3D parametric model of a four-rotor tailsitter VTOL UAV featuring a streamlined, low-drag fuselage and a symmetric X-wing (cruciform) airframe. The assembly integrates four wingtip-mounted propulsion nacelles with 3-blade propellers, engineered for vertical takeoff and efficient horizontal cruise transition.",
+    videoUrl: "./assets/videos/missile-rotating.mp4",
     poster: "",
   },
   {
     id: "vid-02",
     code: "VID-02",
-    title: "Project Video 02",
-    category: "Flow Visualization",
-    description: "Drop an MP4 in assets/videos/ or paste a video URL in data.js to showcase this simulation.",
-    videoUrl: "",
+    title: "C2 Detonator — 3D Rotating CAD",
+    category: "PROPULSION / CAD",
+    description: "360° rotating 3D CAD assembly visualization of the C2 Detonator propulsion sub-assembly.",
+    videoUrl: "./assets/videos/c2-detonator-rotating.mp4",
     poster: "",
   },
   {
