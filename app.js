@@ -60,14 +60,16 @@ function initKineticHeadline() {
     smoothX += (pointerX - smoothX) * 0.06;
     smoothY += (pointerY - smoothY) * 0.06;
 
-    // Smooth figure-8 wave motion mimicking the reference video's echo sweep
-    const waveX1 = Math.sin(t) * 20 + smoothX * 14;
-    const waveY1 = Math.cos(t * 1.35) * 13 + smoothY * 10;
-    const skew1 = Math.sin(t * 0.9) * 10;
+    const amp = Math.min(1, Math.max(0.42, window.innerWidth / 960));
 
-    const waveX2 = Math.sin(t - 0.85) * 34 + smoothX * 22;
-    const waveY2 = Math.cos((t - 0.85) * 1.35) * 19 + smoothY * 14;
-    const skew2 = Math.sin((t - 0.85) * 0.9) * 14;
+    // Smooth figure-8 wave motion mimicking the reference video's echo sweep
+    const waveX1 = (Math.sin(t) * 20 + smoothX * 14) * amp;
+    const waveY1 = (Math.cos(t * 1.35) * 13 + smoothY * 10) * amp;
+    const skew1 = Math.sin(t * 0.9) * 10 * amp;
+
+    const waveX2 = (Math.sin(t - 0.85) * 34 + smoothX * 22) * amp;
+    const waveY2 = (Math.cos((t - 0.85) * 1.35) * 19 + smoothY * 14) * amp;
+    const skew2 = Math.sin((t - 0.85) * 0.9) * 14 * amp;
 
     const solidSkew = Math.sin(t * 0.65) * 2.5 - smoothX * 3;
 
@@ -182,22 +184,16 @@ function buildCardMarkup(card) {
     case "dark-mono":
       return `
         <div class="card-inner theme-dark-mono">
+          <img src="./assets/aerospike-engine.jpg" alt="Aerospike Nozzle Exhaust Plume" class="aerospike-card-bg" loading="eager" />
+          <div class="aerospike-card-scrim"></div>
           <div class="card-meta-top">
             <span>PROPULSION</span>
             <span>NOZZLE CFD</span>
           </div>
-          <svg viewBox="0 0 180 150" style="width:100%;margin:auto 0;" aria-hidden="true">
-            <!-- Aerospike Engine Spike & Altitude-Compensating Exhaust Plume -->
-            <path d="M20 40 L68 48 L156 75 L68 102 L20 110 Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.75)" stroke-width="1.6"/>
-            <path d="M58 32 Q105 46 168 62" fill="none" stroke="#EB4231" stroke-width="2.4"/>
-            <path d="M58 118 Q105 104 168 88" fill="none" stroke="#EB4231" stroke-width="2.4"/>
-            <path d="M68 42 Q115 58 166 70" fill="none" stroke="#38BDF8" stroke-width="1.3" stroke-dasharray="4 3"/>
-            <path d="M68 108 Q115 92 166 80" fill="none" stroke="#38BDF8" stroke-width="1.3" stroke-dasharray="4 3"/>
-          </svg>
           <div class="card-meta-bottom">
-            <div>
+            <div style="min-width:0;">
               <div style="font-family:var(--font-display);font-weight:800;font-size:14px;">AEROSPIKE</div>
-              <div style="font-family:var(--font-mono);font-size:9px;color:#A1A1AA;">ALTITUDE COMPENSATING</div>
+              <div style="font-family:var(--font-mono);font-size:8.5px;color:#A1A1AA;">ALTITUDE COMPENSATING</div>
             </div>
             <span class="card-open-chip">PLUME →</span>
           </div>
@@ -207,17 +203,13 @@ function buildCardMarkup(card) {
     case "accent-badge":
       return `
         <div class="card-inner theme-accent-badge">
+          <img src="./assets/certifications-crest.jpg" alt="Certifications and Licence Crest" class="cert-card-bg" loading="eager" />
           <div class="card-meta-top">
             <span>LICENSED</span>
-            <span style="color:#A78BFA;">04 CERTS</span>
-          </div>
-          <div class="cert-stamp">
-            <div style="font-family:var(--font-mono);font-size:9px;opacity:0.9;margin-bottom:4px;">DGCA CERTIFIED</div>
-            <div style="font-family:var(--font-display);font-weight:800;font-size:18px;line-height:1.05;">REMOTE PILOT</div>
-            <div style="font-family:var(--font-mono);font-size:9px;margin-top:8px;opacity:0.9;">CFD ID: 227748 • CORIZO</div>
+            <span style="color:var(--red);">04 CERTS</span>
           </div>
           <div class="card-meta-bottom">
-            <span style="font-family:var(--font-mono);font-size:9px;color:#A1A1AA;">SMALL UAVs</span>
+            <span style="font-family:var(--font-mono);font-size:8.5px;color:var(--ink-muted);">DGCA • CFD • UAV</span>
             <span class="card-open-chip">CERTS →</span>
           </div>
         </div>
@@ -359,10 +351,10 @@ function initRadialWheel(onInspectCard) {
   function getGeometry() {
     const vw = window.innerWidth;
     const vh = stage.clientHeight;
-    const cardW = vw < 520 ? 156 : vw < 860 ? 184 : 216;
-    const cardH = vw < 520 ? 216 : vw < 860 ? 254 : 292;
-    const radius = vw < 520 ? 410 : vw < 860 ? 520 : 640;
-    const pivotY = vh + radius - (vw < 520 ? 205 : vw < 860 ? 250 : 288);
+    const cardW = vw < 430 ? 148 : vw < 680 ? 166 : vw < 860 ? 184 : 216;
+    const cardH = vw < 430 ? 204 : vw < 680 ? 228 : vw < 860 ? 254 : 292;
+    const radius = vw < 430 ? 360 : vw < 680 ? 430 : vw < 860 ? 520 : 640;
+    const pivotY = vh + radius - (vw < 430 ? 196 : vw < 680 ? 216 : vw < 860 ? 250 : 288);
     return { cardW, cardH, radius, pivotY };
   }
 
@@ -422,18 +414,21 @@ function initRadialWheel(onInspectCard) {
     if (Math.abs(e.clientX - dragStartX) > 6) {
       dragMoved = true;
     }
-    const degDelta = dx * 0.16;
+    const sensitivity = window.innerWidth < 680 ? 0.24 : 0.16;
+    const degDelta = dx * sensitivity;
     wheelOffsetDeg += degDelta;
     velocity = degDelta;
   });
 
-  window.addEventListener("pointerup", () => {
+  const endDrag = () => {
     if (!isDragging) return;
     isDragging = false;
     setTimeout(() => {
       dragMoved = false;
     }, 40);
-  });
+  };
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
 
   // Horizontal wheel / trackpad swipe on wheel stage
   stage.addEventListener(
@@ -571,20 +566,10 @@ function getProjectDiagramSvg(id) {
       </div>`;
 
     case "aerospike-engine":
-      return `<svg viewBox="0 0 420 132" style="width:100%;height:100%;display:block;" aria-hidden="true">
-        <defs>
-          <linearGradient id="spikePlume" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#EB4231" stop-opacity="0.9"/>
-            <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.6"/>
-            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <path d="M38 36 L112 44 L238 66 L112 88 L38 96 Z" fill="rgba(255,255,255,0.1)" stroke="#F4F4F5" stroke-width="1.6"/>
-        <path d="M106 32 Q195 50 388 46 L388 86 Q195 82 106 100 L238 66 Z" fill="url(#spikePlume)"/>
-        <path d="M106 32 Q195 50 380 48" fill="none" stroke="#EB4231" stroke-width="2"/>
-        <path d="M106 100 Q195 82 380 84" fill="none" stroke="#EB4231" stroke-width="2"/>
-        <text x="20" y="20" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9">AEROSPIKE ENGINE // ALTITUDE-COMPENSATING PLUME</text>
-      </svg>`;
+      return `<div style="position:relative;width:100%;background:#090A0D;">
+        <img src="./assets/aerospike-engine.jpg" alt="Aerospike Nozzle Exhaust Plume" />
+        <span style="position:absolute;top:12px;left:16px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.08em;color:#94A3B8;background:rgba(9,10,13,0.72);padding:3px 8px;border-radius:999px;">AEROSPIKE ENGINE // ALTITUDE-COMPENSATING PLUME</span>
+      </div>`;
 
     case "morphing-wing":
       return `<div style="position:relative;width:100%;background:#F3EFE5;">
@@ -611,7 +596,7 @@ function renderFullDossier(onOpenProjectModal) {
           </div>
           <h3 class="project-title" style="margin-top:8px;">${p.title}</h3>
         </div>
-        <div class="project-diagram${p.id === "chevron-nozzle" || p.id === "aam-missile" || p.id === "morphing-wing" ? " is-image" : ""}">${getProjectDiagramSvg(p.id)}</div>
+        <div class="project-diagram${p.id === "chevron-nozzle" || p.id === "aam-missile" || p.id === "morphing-wing" || p.id === "aerospike-engine" ? " is-image" : ""}">${getProjectDiagramSvg(p.id)}</div>
         <ul class="project-bullets">
           ${p.bullets.map((b) => `<li>${b}</li>`).join("")}
         </ul>
@@ -710,8 +695,8 @@ function initInspectorModal(wheelController) {
 
     if (card.targetType === "profile") {
       modalBody.innerHTML = `
-        <div style="display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:center;">
-          <img src="./assets/profile.jpg" alt="${PROFILE.name}" style="width:160px;height:185px;object-fit:cover;object-position:top;border-radius:16px;border:1px solid var(--border);" />
+        <div class="modal-profile-grid">
+          <img src="./assets/profile.jpg" alt="${PROFILE.name}" class="modal-profile-photo" />
           <div>
             <h2 class="modal-hero-title" id="modalTitle">${PROFILE.name}</h2>
             <p style="font-family:var(--font-mono);font-size:12px;color:var(--red);margin:6px 0 12px;">${PROFILE.education.degree} • ${PROFILE.education.university}</p>
@@ -755,7 +740,7 @@ function initInspectorModal(wheelController) {
           </svg>
         </div>
       `
-          : `<div class="project-diagram${p.id === "chevron-nozzle" || p.id === "aam-missile" ? " is-image" : ""}"${p.id === "chevron-nozzle" || p.id === "aam-missile" ? "" : ' style="height:160px;"'}>${getProjectDiagramSvg(p.id)}</div>`;
+          : `<div class="project-diagram is-image">${getProjectDiagramSvg(p.id)}</div>`;
 
       modalBody.innerHTML = `
         <h2 class="modal-hero-title" id="modalTitle">${p.title}</h2>
