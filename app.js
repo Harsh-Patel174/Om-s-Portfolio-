@@ -979,10 +979,6 @@ function initScrollNavAndActions(openModal) {
     });
   });
 
-  document.getElementById("printDossierBtn")?.addEventListener("click", () => {
-    window.print();
-  });
-
   document.getElementById("openResumeSummaryBtn")?.addEventListener("click", () => {
     const certIdx = WHEEL_CARDS.findIndex((c) => c.targetType === "certifications");
     openModal(certIdx !== -1 ? certIdx : 0);
@@ -1316,7 +1312,12 @@ function initRadialContextMenu() {
       const target = ITEMS[idx]?.target;
       closeMenu();
       if (target) {
-        document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
+        const el = document.querySelector(target);
+        if (el && window.__smoothScrollTo) {
+          window.__smoothScrollTo(el);
+        } else {
+          el?.scrollIntoView({ behavior: "smooth" });
+        }
       }
     });
   });
@@ -1341,6 +1342,109 @@ function initRadialContextMenu() {
   });
 }
 
+/* ================= 10. BUTTERY SMOOTH WHEEL & ANCHOR SCROLLING ================= */
+function initSmoothScrolling() {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(pointer: fine)").matches;
+  if (reducedMotion) return;
+
+  let currentY = window.scrollY;
+  let targetY = window.scrollY;
+  let rafId = null;
+  let isApplying = false;
+
+  function maxScroll() {
+    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
+
+  function step() {
+    const diff = targetY - currentY;
+    if (Math.abs(diff) < 0.45) {
+      currentY = targetY;
+      isApplying = true;
+      window.scrollTo(0, Math.round(currentY));
+      isApplying = false;
+      document.documentElement.style.scrollBehavior = "";
+      rafId = null;
+      return;
+    }
+
+    currentY += diff * 0.1;
+    isApplying = true;
+    document.documentElement.style.scrollBehavior = "auto";
+    window.scrollTo(0, currentY);
+    isApplying = false;
+    rafId = requestAnimationFrame(step);
+  }
+
+  function startLoop() {
+    if (!rafId) {
+      currentY = window.scrollY;
+      rafId = requestAnimationFrame(step);
+    }
+  }
+
+  function scrollToElement(el) {
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    targetY = Math.max(0, Math.min(maxScroll(), window.scrollY + rect.top));
+    startLoop();
+  }
+
+  window.__smoothScrollTo = scrollToElement;
+
+  // Intercept in-page anchor links for consistent smooth easing
+  document.addEventListener("click", (e) => {
+    const link = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
+    if (!link) return;
+    const href = link.getAttribute("href");
+    if (!href || href === "#") return;
+    const targetEl = document.querySelector(href);
+    if (!targetEl) return;
+    e.preventDefault();
+    scrollToElement(targetEl);
+  });
+
+  // Sync if user drags scrollbar or jumps via keyboard
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (isApplying) return;
+      if (!rafId) {
+        currentY = window.scrollY;
+        targetY = window.scrollY;
+      }
+    },
+    { passive: true }
+  );
+
+  if (!finePointer) return;
+
+  window.addEventListener(
+    "wheel",
+    (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const modal = document.getElementById("dossierModal");
+      if (modal && !modal.hidden) return;
+      if (e.target instanceof Element && e.target.closest(".modal-body, .modal-gallery-scroll")) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+
+      e.preventDefault();
+      let delta = e.deltaY;
+      if (e.deltaMode === 1) delta *= 16;
+      else if (e.deltaMode === 2) delta *= window.innerHeight;
+
+      if (!rafId) {
+        currentY = window.scrollY;
+        targetY = window.scrollY;
+      }
+      targetY = Math.max(0, Math.min(maxScroll(), targetY + delta));
+      startLoop();
+    },
+    { passive: false }
+  );
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   renderCrosshairGrid();
   window.addEventListener("resize", renderCrosshairGrid);
@@ -1356,4 +1460,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollNavAndActions((idx) => modalApi.openModal(idx));
   initCustomCursor();
   initRadialContextMenu();
+  initSmoothScrolling();
 });
