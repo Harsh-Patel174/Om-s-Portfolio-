@@ -1955,78 +1955,80 @@ body {
   }
 
   .custom-cursor {
-    display: block;
-    position: fixed;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    z-index: 9999;
-    transition: opacity 0.22s ease;
+    display: contents;
   }
 
-  .custom-cursor.is-hidden {
-    opacity: 0;
+  .custom-cursor.is-hidden .cursor-ring,
+  .custom-cursor.is-hidden .cursor-dot,
+  .custom-cursor.is-hidden .cursor-label {
+    opacity: 0 !important;
   }
 
   .cursor-dot {
     position: fixed;
     top: 0;
     left: 0;
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: var(--red);
+    pointer-events: none;
+    z-index: 10000;
     transform: translate(-50%, -50%);
-    will-change: transform;
-    transition: width 0.18s ease, height 0.18s ease, background 0.18s ease;
+    will-change: transform, opacity;
+    transition: width 0.18s ease, height 0.18s ease, opacity 0.2s ease;
   }
 
   .cursor-ring {
     position: fixed;
     top: 0;
     left: 0;
-    width: 34px;
-    height: 34px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    border: 1.4px solid rgba(15, 15, 18, 0.72);
+    border: 2px dashed #FFFFFF;
+    mix-blend-mode: difference;
+    pointer-events: none;
+    z-index: 9999;
     transform: translate(-50%, -50%);
-    will-change: transform, width, height, border-color, background;
+    will-change: transform, width, height, opacity;
     transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
                 height 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-                border-color 0.2s ease,
-                background 0.2s ease;
+                opacity 0.2s ease;
   }
 
   .cursor-tick {
     position: absolute;
-    background: rgba(15, 15, 18, 0.65);
-    transition: background 0.2s ease;
+    background: #FFFFFF;
+    border-radius: 999px;
   }
 
   .tick-n, .tick-s {
-    width: 1.5px;
-    height: 5px;
+    width: 2px;
+    height: 6px;
     left: 50%;
     transform: translateX(-50%);
   }
 
-  .tick-n { top: -3px; }
-  .tick-s { bottom: -3px; }
+  .tick-n { top: -4px; }
+  .tick-s { bottom: -4px; }
 
   .tick-e, .tick-w {
-    height: 1.5px;
-    width: 5px;
+    height: 2px;
+    width: 6px;
     top: 50%;
     transform: translateY(-50%);
   }
 
-  .tick-e { right: -3px; }
-  .tick-w { left: -3px; }
+  .tick-e { right: -4px; }
+  .tick-w { left: -4px; }
 
   .cursor-label {
     position: fixed;
     top: 0;
     left: 0;
+    pointer-events: none;
+    z-index: 10000;
     font-family: var(--font-mono);
     font-size: 9px;
     font-weight: 700;
@@ -2047,39 +2049,28 @@ body {
   }
 
   .custom-cursor.is-hover .cursor-ring {
-    width: 48px;
-    height: 48px;
-    border-color: var(--red);
-    background: rgba(235, 66, 49, 0.08);
-  }
-
-  .custom-cursor.is-hover .cursor-tick {
-    background: var(--red);
+    width: 46px;
+    height: 46px;
   }
 
   .custom-cursor.is-card .cursor-ring {
-    width: 56px;
-    height: 56px;
-    border-color: var(--red);
-    background: rgba(235, 66, 49, 0.1);
+    width: 52px;
+    height: 52px;
   }
 
   .custom-cursor.is-card .cursor-label {
     background: var(--red);
+    color: #fff;
   }
 
   .custom-cursor.is-wheel .cursor-ring {
-    width: 44px;
-    height: 44px;
-    border-style: dashed;
-    border-color: rgba(15, 15, 18, 0.85);
+    width: 42px;
+    height: 42px;
   }
 
   .custom-cursor.is-down .cursor-ring {
-    width: 24px;
-    height: 24px;
-    border-color: var(--red);
-    background: rgba(235, 66, 49, 0.16);
+    width: 26px;
+    height: 26px;
   }
 
   .custom-cursor.is-down .cursor-dot {
