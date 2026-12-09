@@ -695,17 +695,18 @@ function renderFullDossier(onOpenProjectModal) {
   // Certifications
   const certsCol = document.getElementById("certsColumn");
   if (certsCol) {
-    certsCol.innerHTML = CERTIFICATIONS.map(
-      (c, i) => `
-      <div class="cert-card">
+    certsCol.innerHTML = CERTIFICATIONS.map((c, i) => {
+      const inner = `
         <div>
           <h3 class="cert-title">${c.title}</h3>
           <div class="cert-meta">${c.issuer} • ${c.meta}</div>
         </div>
-        <span class="cert-badge">CERT 0${i + 1}</span>
-      </div>
-    `
-    ).join("");
+        <span class="cert-badge">CERT 0${i + 1}${c.pdf ? " • PDF" : ""}</span>
+      `;
+      return c.pdf
+        ? `<button type="button" class="cert-card cert-card--link" data-pdf="${c.pdf}" data-pdf-title="${c.title}" data-pdf-issuer="${c.issuer}" title="View ${c.title} PDF">${inner}</button>`
+        : `<div class="cert-card">${inner}</div>`;
+    }).join("");
   }
 }
 
@@ -880,17 +881,18 @@ function initInspectorModal(wheelController) {
       modalBody.innerHTML = `
         <h2 class="modal-hero-title" id="modalTitle">Certifications &amp; Licenses</h2>
         <div style="display:flex;flex-direction:column;gap:10px;">
-          ${CERTIFICATIONS.map(
-            (c) => `
-            <div class="cert-card">
+          ${CERTIFICATIONS.map((c) => {
+            const inner = `
               <div>
                 <h3 class="cert-title">${c.title}</h3>
                 <div class="cert-meta">${c.issuer} • ${c.meta}</div>
               </div>
-              <span class="cert-badge">VERIFIED</span>
-            </div>
-          `
-          ).join("")}
+              <span class="cert-badge">${c.pdf ? "VIEW PDF" : "VERIFIED"}</span>
+            `;
+            return c.pdf
+              ? `<button type="button" class="cert-card cert-card--link" data-pdf="${c.pdf}" data-pdf-title="${c.title}" data-pdf-issuer="${c.issuer}" title="View ${c.title} PDF">${inner}</button>`
+              : `<div class="cert-card">${inner}</div>`;
+          }).join("")}
         </div>
       `;
     } else {
@@ -935,6 +937,8 @@ function initInspectorModal(wheelController) {
   });
 
   window.addEventListener("keydown", (e) => {
+    const pdfModal = document.getElementById("pdfModal");
+    if (pdfModal && !pdfModal.hidden) return;
     if (modal.hidden) return;
     if (e.key === "Escape") closeModal();
     if (e.key === "ArrowLeft") prevBtn?.click();
@@ -942,6 +946,61 @@ function initInspectorModal(wheelController) {
   });
 
   return { openModal, closeModal };
+}
+
+function initPdfModal() {
+  const pdfModal = document.getElementById("pdfModal");
+  const backdrop = document.getElementById("pdfModalBackdrop");
+  const closeBtn = document.getElementById("pdfModalCloseBtn");
+  const tagEl = document.getElementById("pdfModalTag");
+  const titleEl = document.getElementById("pdfModalTitle");
+  const downloadBtn = document.getElementById("pdfDownloadBtn");
+  const frame = document.getElementById("pdfViewerFrame");
+  if (!pdfModal || !frame) return;
+
+  function openPdfModal(src, title, issuer) {
+    if (titleEl) titleEl.textContent = title || "Certificate PDF";
+    if (tagEl) tagEl.textContent = issuer ? `${issuer.toUpperCase()} // PDF` : "CERTIFICATE // PDF";
+    if (downloadBtn) {
+      downloadBtn.href = src;
+      const safeName = (title || "certificate").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      downloadBtn.setAttribute("download", `${safeName}.pdf`);
+    }
+    frame.src = `${src}#view=FitH`;
+    pdfModal.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closePdfModal() {
+    pdfModal.hidden = true;
+    frame.src = "about:blank";
+    const dossierModal = document.getElementById("dossierModal");
+    if (!dossierModal || dossierModal.hidden) {
+      document.body.style.overflow = "";
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    const trigger = e.target instanceof Element ? e.target.closest("[data-pdf]") : null;
+    if (!trigger) return;
+    const src = trigger.getAttribute("data-pdf");
+    if (!src) return;
+    e.preventDefault();
+    openPdfModal(
+      src,
+      trigger.getAttribute("data-pdf-title"),
+      trigger.getAttribute("data-pdf-issuer")
+    );
+  });
+
+  backdrop?.addEventListener("click", closePdfModal);
+  closeBtn?.addEventListener("click", closePdfModal);
+
+  window.addEventListener("keydown", (e) => {
+    if (!pdfModal.hidden && e.key === "Escape") {
+      closePdfModal();
+    }
+  });
 }
 
 /* ================= 7. UTILITIES & BOOTSTRAP ================= */
@@ -1425,7 +1484,8 @@ function initSmoothScrolling() {
     (e) => {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
       const modal = document.getElementById("dossierModal");
-      if (modal && !modal.hidden) return;
+      const pdfModal = document.getElementById("pdfModal");
+      if ((modal && !modal.hidden) || (pdfModal && !pdfModal.hidden)) return;
       if (e.target instanceof Element && e.target.closest(".modal-body, .modal-gallery-scroll")) return;
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
 
@@ -1460,5 +1520,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollNavAndActions((idx) => modalApi.openModal(idx));
   initCustomCursor();
   initRadialContextMenu();
+  initPdfModal();
   initSmoothScrolling();
 });

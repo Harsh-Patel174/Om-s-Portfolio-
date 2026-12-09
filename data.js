@@ -156,21 +156,31 @@ export const CERTIFICATIONS = [
     title: "DGCA Certified Remote Pilot License — Small UAVs",
     issuer: "Directorate General of Civil Aviation (DGCA)",
     meta: "Remote Pilot (Small Category)",
+    pdf: "./assets/dgca-remote-pilot-certificate.pdf",
   },
   {
     title: "CFD Application in Aerospace Sector",
     issuer: "Aerospace CFD Certification",
     meta: "Certificate ID: 227748",
+    pdf: "./assets/cfd-aerospace-certificate.pdf",
   },
   {
     title: "Drone Engineering Training",
     issuer: "Corizo",
     meta: "Jun – Jul 2024",
+    pdf: "./assets/drone-engineering-certificate.pdf",
   },
   {
     title: "Volunteering — Technical Events (Flybuzz & Airbuzz)",
     issuer: "Parul University",
     meta: "Aerospace Technical Events",
+    pdf: "./assets/volunteering-flybuzz-airbuzz-certificate.pdf",
+  },
+  {
+    title: "Prime Tooling Internship Certificate",
+    issuer: "Prime Toolings",
+    meta: "Aerospace Engineering Intern • June – Aug 2026",
+    pdf: "./assets/prime-tooling-internship-certificate.pdf",
   },
 ];
 

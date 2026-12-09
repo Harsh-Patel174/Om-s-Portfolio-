@@ -303,6 +303,26 @@
     </div>
   </div>
 
+  <!-- PDF VIEWER POPUP MODAL -->
+  <div class="dossier-modal pdf-modal" id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle" hidden>
+    <div class="modal-backdrop" id="pdfModalBackdrop"></div>
+    <div class="modal-panel modal-panel--pdf">
+      <div class="modal-topbar">
+        <div class="pdf-modal-heading">
+          <span class="modal-tag" id="pdfModalTag">DGCA // REMOTE PILOT CERTIFICATE</span>
+          <h2 class="pdf-modal-title" id="pdfModalTitle">DGCA Certified Remote Pilot License — Small UAVs</h2>
+        </div>
+        <div class="modal-nav-group">
+          <a class="pdf-download-btn" id="pdfDownloadBtn" href="./assets/dgca-remote-pilot-certificate.pdf" download="DGCA-Remote-Pilot-Certificate-Om-Jani.pdf">DOWNLOAD PDF ↓</a>
+          <button class="modal-close-btn" id="pdfModalCloseBtn" aria-label="Close PDF viewer">✕</button>
+        </div>
+      </div>
+      <div class="pdf-modal-body">
+        <iframe class="pdf-viewer-frame" id="pdfViewerFrame" title="Certificate PDF Viewer"></iframe>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST NOTIFICATION -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
