@@ -619,7 +619,7 @@ function renderFullDossier(onOpenProjectModal) {
           mediaHtml = `<iframe src="${v.videoUrl}" title="${v.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
         } else {
           const posterAttr = v.poster ? ` poster="${v.poster}"` : "";
-          mediaHtml = `<video src="${v.videoUrl}"${posterAttr} autoplay muted loop playsinline preload="auto" controls></video>`;
+          mediaHtml = `<video src="${v.videoUrl}"${posterAttr} autoplay muted loop playsinline disablepictureinpicture preload="auto"></video>`;
         }
       } else {
         mediaHtml = `
@@ -636,10 +636,6 @@ function renderFullDossier(onOpenProjectModal) {
 
       return `
         <article class="video-card">
-          <div class="project-card-head">
-            <span class="project-code">${v.code}</span>
-            <span class="project-cat">${v.category}</span>
-          </div>
           <div class="video-stage">${mediaHtml}</div>
           <div>
             <h3 class="video-title">${v.title}</h3>
