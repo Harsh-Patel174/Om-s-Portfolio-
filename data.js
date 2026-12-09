@@ -255,28 +255,31 @@ export const PROJECT_VIDEOS = [
   {
     id: "vid-03",
     code: "VID-03",
-    title: "Project Video 03",
+    title: "Custom Dual-Length Chevron Nozzle (9 Short + 9 Long Teeth)",
     category: "Propulsion / Nozzle",
-    description: "Drop an MP4 in assets/videos/ or paste a video URL in data.js to showcase this simulation.",
-    videoUrl: "",
+    description:
+      "Designed a parametric, thin-walled converging exhaust nozzle featuring a custom 18-chevron alternating trailing-edge geometry (9 short and 9 long serrations). The airframe transitions smoothly from a wide circular inlet through a conical converging section into a straight exit duct, engineered to promote shear-layer mixing and reduce jet exhaust noise while maintaining clean, watertight geometry for CFD flow and acoustic simulation.",
+    videoUrl: "./assets/videos/chevron-nozzle.mp4",
     poster: "",
   },
   {
     id: "vid-04",
     code: "VID-04",
-    title: "Project Video 04",
+    title: "Air-to-Air Missile (AAM)",
     category: "Aerodynamics",
-    description: "Drop an MP4 in assets/videos/ or paste a video URL in data.js to showcase this simulation.",
-    videoUrl: "",
+    description:
+      "Designed a parametric 3D model of a supersonic Air-to-Air Missile featuring a black ogive nose cone, a slender cylindrical fuselage with high-visibility banded livery, four cruciform forward canards for agile pitch and yaw control, and four swept rear stabilizing fins. The aft section integrates a stepped circular exhaust nozzle, structured as a clean, watertight solid body ready for high-speed CFD aerodynamic analysis.",
+    videoUrl: "./assets/videos/missile-rotating.mp4",
     poster: "",
   },
   {
     id: "vid-05",
     code: "VID-05",
-    title: "Project Video 05",
+    title: "Annular Aerospike Nozzle",
     category: "CAD / Motion",
-    description: "Drop an MP4 in assets/videos/ or paste a video URL in data.js to showcase this simulation.",
-    videoUrl: "",
+    description:
+      "Designed a parametric 3D model of a full-length annular aerospike rocket nozzle featuring a stepped cylindrical combustion casing, a converging outer shroud, an annular exhaust throat, and a pointed central expansion spike. Built as a clean, axisymmetric, watertight solid geometry ready for high-speed compressible CFD analysis across varying ambient pressure (altitude) conditions.",
+    videoUrl: "./assets/videos/aerospike-rotating.mp4",
     poster: "",
   },
 ];
