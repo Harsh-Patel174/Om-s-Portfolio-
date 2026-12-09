@@ -1173,6 +1173,173 @@ function initCustomCursor() {
   requestAnimationFrame(renderCursor);
 }
 
+/* ================= 9. RADIAL RIGHT-CLICK CONTEXT MENU ================= */
+function initRadialContextMenu() {
+  const menu = document.getElementById("radialContextMenu");
+  const svg = document.getElementById("rcmSvg");
+  const countEl = document.getElementById("rcmCount");
+  const labelEl = document.getElementById("rcmLabel");
+  const reloadBtn = document.getElementById("rcmReloadBtn");
+  if (!menu || !svg || !countEl || !labelEl) return;
+
+  const ITEMS = [
+    { code: "01", label: "PROFILE", target: "#about" },
+    { code: "02", label: "PROJECTS", target: "#projects" },
+    { code: "03", label: "CAD", target: "#videos" },
+    { code: "04", label: "EXPERIENCE", target: "#experience" },
+    { code: "05", label: "SKILLS", target: "#skills" },
+    { code: "06", label: "CONTACT", target: "#contact" },
+  ];
+
+  const cx = 150;
+  const cy = 150;
+  const rOuterHalo = 146;
+  const rBandOuter = 132;
+  const rBandInner = 76;
+  const rText = 104;
+  const stepDeg = 360 / ITEMS.length;
+
+  function polar(r, deg) {
+    const rad = (deg * Math.PI) / 180;
+    return {
+      x: cx + r * Math.cos(rad),
+      y: cy + r * Math.sin(rad),
+    };
+  }
+
+  function wedgePath(a0, a1) {
+    const p0Out = polar(rBandOuter, a0);
+    const p1Out = polar(rBandOuter, a1);
+    const p1In = polar(rBandInner, a1);
+    const p0In = polar(rBandInner, a0);
+    return [
+      `M ${p0Out.x.toFixed(2)} ${p0Out.y.toFixed(2)}`,
+      `A ${rBandOuter} ${rBandOuter} 0 0 1 ${p1Out.x.toFixed(2)} ${p1Out.y.toFixed(2)}`,
+      `L ${p1In.x.toFixed(2)} ${p1In.y.toFixed(2)}`,
+      `A ${rBandInner} ${rBandInner} 0 0 0 ${p0In.x.toFixed(2)} ${p0In.y.toFixed(2)}`,
+      "Z",
+    ].join(" ");
+  }
+
+  function textArcPath(a0, a1) {
+    const p0 = polar(rText, a0);
+    const p1 = polar(rText, a1);
+    return `M ${p0.x.toFixed(2)} ${p0.y.toFixed(2)} A ${rText} ${rText} 0 0 1 ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`;
+  }
+
+  let defsMarkup = "";
+  let wedgesMarkup = "";
+  let dotsMarkup = "";
+  let textsMarkup = "";
+
+  ITEMS.forEach((item, i) => {
+    const centerDeg = -90 + i * stepDeg;
+    const startDeg = centerDeg - stepDeg / 2;
+    const endDeg = centerDeg + stepDeg / 2;
+    const pathId = `rcmArc-${i}`;
+
+    defsMarkup += `<path id="${pathId}" d="${textArcPath(startDeg + 4, endDeg - 4)}" />`;
+    wedgesMarkup += `<path class="rcm-wedge" data-idx="${i}" d="${wedgePath(startDeg, endDeg)}" />`;
+
+    const dotPos = polar(rText, startDeg);
+    dotsMarkup += `<circle cx="${dotPos.x.toFixed(2)}" cy="${dotPos.y.toFixed(2)}" r="2" fill="rgba(15,15,18,0.5)" pointer-events="none" />`;
+
+    textsMarkup += `
+      <text class="rcm-wedge-text" data-text-idx="${i}">
+        <textPath href="#${pathId}" startOffset="50%" text-anchor="middle" dominant-baseline="central">${item.label}</textPath>
+      </text>
+    `;
+  });
+
+  svg.innerHTML = `
+    <defs>${defsMarkup}</defs>
+    <circle cx="${cx}" cy="${cy}" r="${rOuterHalo}" fill="#FFFFFF" stroke="rgba(15,15,18,0.08)" stroke-width="1" />
+    <circle cx="${cx}" cy="${cy}" r="${rBandOuter}" fill="#E6E7EA" stroke="rgba(15,15,18,0.08)" stroke-width="1" />
+    ${wedgesMarkup}
+    <circle cx="${cx}" cy="${cy}" r="${rBandInner}" fill="#F3F4F6" stroke="rgba(15,15,18,0.1)" stroke-width="1" pointer-events="none" />
+    ${dotsMarkup}
+    ${textsMarkup}
+  `;
+
+  const wedges = svg.querySelectorAll(".rcm-wedge");
+  const wedgeTexts = svg.querySelectorAll(".rcm-wedge-text");
+
+  function setActiveItem(idx) {
+    const item = ITEMS[idx] || ITEMS[0];
+    countEl.textContent = `${item.code} / 0${ITEMS.length}`;
+    labelEl.textContent = item.label;
+    wedges.forEach((w, i) => w.classList.toggle("is-active", i === idx));
+    wedgeTexts.forEach((t, i) => t.classList.toggle("is-active", i === idx));
+  }
+
+  function detectVisibleSectionIndex() {
+    const midY = window.innerHeight * 0.45;
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    ITEMS.forEach((item, i) => {
+      const sec = document.querySelector(item.target);
+      if (!sec) return;
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= midY && rect.bottom >= midY) {
+        bestIdx = i;
+        bestDist = -1;
+      } else if (bestDist >= 0) {
+        const dist = Math.abs(rect.top - midY);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = i;
+        }
+      }
+    });
+    return bestIdx;
+  }
+
+  function closeMenu() {
+    menu.hidden = true;
+  }
+
+  function openMenu(x, y) {
+    const half = 152;
+    const clampedX = Math.max(half, Math.min(window.innerWidth - half, x));
+    const clampedY = Math.max(half, Math.min(window.innerHeight - half, y));
+    menu.style.left = `${clampedX}px`;
+    menu.style.top = `${clampedY}px`;
+    setActiveItem(detectVisibleSectionIndex());
+    menu.hidden = false;
+  }
+
+  wedges.forEach((wedge, idx) => {
+    wedge.addEventListener("mouseenter", () => setActiveItem(idx));
+    wedge.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const target = ITEMS[idx]?.target;
+      closeMenu();
+      if (target) {
+        document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+  });
+
+  reloadBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    window.location.reload();
+  });
+
+  document.addEventListener("contextmenu", (e) => {
+    e.preventDefault();
+    openMenu(e.clientX, e.clientY);
+  });
+
+  document.addEventListener("click", (e) => {
+    if (menu.hidden) return;
+    if (!menu.contains(e.target)) closeMenu();
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !menu.hidden) closeMenu();
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   renderCrosshairGrid();
   window.addEventListener("resize", renderCrosshairGrid);
@@ -1187,4 +1354,5 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   initScrollNavAndActions((idx) => modalApi.openModal(idx));
   initCustomCursor();
+  initRadialContextMenu();
 });
