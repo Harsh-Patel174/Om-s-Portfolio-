@@ -712,26 +712,26 @@ function renderFullDossier(onOpenProjectModal) {
 /* ================= 6. INTERACTIVE INSPECTOR MODAL ================= */
 const MODAL_GALLERIES = {
   "aam-missile": [
-    { src: "./assets/aam-missile.jpg", alt: "AAM Missile Airframe Concept", label: "01 / AIRFRAME CONCEPT", unit: "CAD / AERO", bg: "#F5F6F7" },
+    { src: "./assets/aam-cad.jpg", alt: "AAM Missile 3D SOLIDWORKS CAD Model", label: "01 / 3D CAD MODEL", unit: "SOLIDWORKS", bg: "#F4F5F7" },
     { src: "./assets/aam-velocity.png", alt: "AAM Missile Velocity Contour", label: "02 / VELOCITY CONTOUR", unit: "[m s^-1]", bg: "#DCE6F2" },
     { src: "./assets/aam-pressure.png", alt: "AAM Missile Pressure Contour", label: "03 / PRESSURE CONTOUR", unit: "[Pa]", bg: "#DCE6F2" },
     { src: "./assets/aam-density.png", alt: "AAM Missile Density Contour", label: "04 / DENSITY CONTOUR", unit: "[kg m^-3]", bg: "#DCE6F2" },
   ],
   "aerospike-engine": [
-    { src: "./assets/aerospike-engine.jpg", alt: "Aerospike Nozzle Exhaust Plume", label: "01 / NOZZLE CONCEPT", unit: "PROPULSION", bg: "#090A0D" },
+    { src: "./assets/aerospike-cad.jpg", alt: "Aerospike Engine 3D SOLIDWORKS CAD Model", label: "01 / 3D CAD MODEL", unit: "SOLIDWORKS", bg: "#F4F5F7" },
     { src: "./assets/aerospike-pressure.png", alt: "Aerospike Pressure Contour", label: "02 / PRESSURE CONTOUR", unit: "[Pa]", bg: "#9E1605" },
     { src: "./assets/aerospike-velocity.jpg", alt: "Aerospike Velocity Contour", label: "03 / VELOCITY CONTOUR", unit: "[m s^-1]", bg: "#2B0C45" },
     { src: "./assets/aerospike-tke.jpg", alt: "Aerospike Turbulence Kinetic Energy Contour", label: "04 / TURBULENCE KE", unit: "[m^2 s^-2]", bg: "#2B0C45" },
   ],
   "chevron-nozzle": [
-    { src: "./assets/chevron-nozzle.jpg", alt: "3D Chevron Nozzle CFD Flow", label: "01 / NOZZLE CONCEPT", unit: "JET MIXING", bg: "#08090D" },
+    { src: "./assets/chevron-cad.jpg", alt: "Chevron Nozzle Dimensioned 3D SOLIDWORKS CAD Model", label: "01 / 3D CAD DIMENSIONS", unit: "SOLIDWORKS", bg: "#DCE3EC" },
     { src: "./assets/chevron-acoustic.jpg", alt: "Chevron Nozzle Acoustic Power Level Contour", label: "02 / ACOUSTIC POWER", unit: "[dB]", bg: "#2D2E30" },
     { src: "./assets/chevron-pressure.jpg", alt: "Chevron Nozzle Pressure Contour", label: "03 / PRESSURE CONTOUR", unit: "[Pa]", bg: "#64E338" },
     { src: "./assets/chevron-tke.jpg", alt: "Chevron Nozzle Turbulence Kinetic Energy Contour", label: "04 / TURBULENCE KE", unit: "[m^2 s^-2]", bg: "#2B0C45" },
     { src: "./assets/chevron-velocity.jpg", alt: "Chevron Nozzle Velocity Contour", label: "05 / VELOCITY CONTOUR", unit: "[m s^-1]", bg: "#D4480B" },
   ],
   "morphing-wing": [
-    { src: "./assets/morphing-wing.jpg", alt: "Seamless Morphing Trailing Edge Wing Concept", label: "01 / WING CONCEPT", unit: "BIO-INSPIRED", bg: "#F3EFE5" },
+    { src: "./assets/morphing-cad.jpg", alt: "Seamless Morphing Wing 3D SOLIDWORKS CAD Model", label: "01 / 3D CAD MODEL", unit: "SOLIDWORKS", bg: "#FFFFFF" },
     { src: "./assets/morphing-ld-chart.png", alt: "L/D Ratio vs Deflection Angle Comparison Chart", label: "02 / L/D VS DEFLECTION", unit: "0°–50°", bg: "#FFFFFF" },
     { src: "./assets/morphing-wss.jpg", alt: "Morphing Wing 3D Wall Shear Stress Contour", label: "03 / WALL SHEAR STRESS", unit: "[Pa]", bg: "#3B3B3D" },
     { src: "./assets/morphing-tke.jpg", alt: "Morphing Wing Turbulent Kinetic Energy Contour", label: "04 / TURBULENT KE", unit: "[m^2/s^2]", bg: "#0416F2" },
@@ -744,7 +744,7 @@ function renderModalGallery(items) {
   return `
     <div class="modal-gallery-wrap">
       <div class="modal-gallery-header">
-        <span>ANSYS FLUENT CFD CONTOURS &amp; CONCEPT</span>
+        <span>ANSYS FLUENT CFD CONTOURS &amp; RESULTS</span>
         <span style="color:var(--red);">SCROLL HORIZONTALLY →</span>
       </div>
       <div class="modal-gallery-scroll">
@@ -1229,7 +1229,7 @@ function initRadialContextMenu() {
 
   let defsMarkup = "";
   let wedgesMarkup = "";
-  let dotsMarkup = "";
+  let ticksMarkup = "";
   let textsMarkup = "";
 
   ITEMS.forEach((item, i) => {
@@ -1241,8 +1241,9 @@ function initRadialContextMenu() {
     defsMarkup += `<path id="${pathId}" d="${textArcPath(startDeg + 4, endDeg - 4)}" />`;
     wedgesMarkup += `<path class="rcm-wedge" data-idx="${i}" d="${wedgePath(startDeg, endDeg)}" />`;
 
-    const dotPos = polar(rText, startDeg);
-    dotsMarkup += `<circle cx="${dotPos.x.toFixed(2)}" cy="${dotPos.y.toFixed(2)}" r="2" fill="rgba(15,15,18,0.5)" pointer-events="none" />`;
+    const tickIn = polar(95, startDeg);
+    const tickOut = polar(113, startDeg);
+    ticksMarkup += `<line x1="${tickIn.x.toFixed(2)}" y1="${tickIn.y.toFixed(2)}" x2="${tickOut.x.toFixed(2)}" y2="${tickOut.y.toFixed(2)}" stroke="rgba(15,15,18,0.45)" stroke-width="1.4" stroke-linecap="round" pointer-events="none" />`;
 
     textsMarkup += `
       <text class="rcm-wedge-text" data-text-idx="${i}">
@@ -1257,7 +1258,7 @@ function initRadialContextMenu() {
     <circle cx="${cx}" cy="${cy}" r="${rBandOuter}" fill="#E6E7EA" stroke="rgba(15,15,18,0.08)" stroke-width="1" />
     ${wedgesMarkup}
     <circle cx="${cx}" cy="${cy}" r="${rBandInner}" fill="#F3F4F6" stroke="rgba(15,15,18,0.1)" stroke-width="1" pointer-events="none" />
-    ${dotsMarkup}
+    ${ticksMarkup}
     ${textsMarkup}
   `;
 
